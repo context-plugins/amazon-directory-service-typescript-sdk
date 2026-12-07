@@ -1,0 +1,32 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type UsersDisableUserRequest = {
+  /** The name of the user. */
+  samAccountName: string;
+  /**
+   * A unique and case-sensitive identifier that you provide to make sure the idempotency of the
+   * request, so multiple identical calls have the same effect as one single call. A client token is
+   * valid for 8 hours after the first request that uses it completes. After 8 hours, any request
+   * with the same client token is treated as a new request. If the request succeeds, any future
+   * uses of that token will be idempotent for another 8 hours. If you submit a request with the
+   * same client token but change one of the other parameters within the 8-hour idempotency window,
+   * Directory Service Data returns an Confli
+   */
+  clientToken?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const usersDisableUserRequestSchema: Schema<UsersDisableUserRequest> =
+  s.object<UsersDisableUserRequest>(
+    {
+      samAccountName: s.string(),
+      clientToken: s.optional(s.string()),
+      _keysMap: {
+        samAccountName: "SAMAccountName",
+        clientToken: "ClientToken",
+      },
+    },
+    { additionalProperties: s.json() },
+  );
